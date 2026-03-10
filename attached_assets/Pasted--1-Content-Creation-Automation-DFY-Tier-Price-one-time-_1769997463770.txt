@@ -1,0 +1,81 @@
+(1) Content Creation Automation (DFY)
+Tier	Price (one-time + monthly)	Deliverables
+Basic	$2,000 setup + $1,000/mo	• 20 AI-generated pieces/mo (posts/carousels)
+• 4 short videos (Reels/TikTok) per month
+• Automated scheduling & templates
+Growth	$5,000 setup + $2,500/mo	• 40 pieces/mo (text + image + video)
+• Branded visual templates
+• Weekly analytics & optimization
+Enterprise	$10,000 setup + $5,000/mo	• 80+ pieces/mo
+• Campaign planning + seasonal themes
+• A/B testing and performance reports
+
+Why this range? DFY content automation setup typically includes templates + scheduling workflows — many agencies bundle AI workflows at $1,000+ monthly.
+
+(2) Social Media Management (DFY)
+Tier	Price (monthly)	Deliverables
+Basic	$1,000/mo	• 8–12 posts/mo
+• 1–2 platforms
+• Basic engagement & reporting
+Standard	$2,500/mo	• 20 posts/mo
+• 3–4 platforms
+• Community engagement + monthly report
+Premium	$5,000/mo	• 30+ posts/mo
+• Daily posting
+• Strategy calls, analytics, ad coordination
+
+Notes: Agencies typically price social media management from ~$1,000 upwards depending on volume and platforms.
+
+(3) E-commerce Marketplace Creator (DFY)
+Tier	Price (one-time + optional monthly maintenance)	Deliverables
+Basic	$3,500 setup + $300/mo	• Marketplace site (Shopify/Woo)
+• Payment gateway setup
+• Product upload (up to 50 items)
+Growth	$7,500 setup + $500/mo	• Up to 200 products
+• Basic SEO + customer flows
+• Analytics & training
+Enterprise	$15,000 setup + $1,000/mo	• Unlimited products
+• Custom APIs (inventory/CRM)
+• Ongoing optimization
+
+Typical: Custom marketplace builds are one-time builds with optional support fees.
+
+(4) Lead Generator (DFY)
+Tier	Price (one-time + monthly)	Deliverables
+Basic	$2,000 setup + $800/mo	• DFY lead capture funnel
+• 3 automated email/SMS sequences
+• Monthly lead delivery
+Growth	$5,000 setup + $1,800/mo	• Multi-stage funnels
+• CRM integration
+• Lead scoring & nurture automation
+Enterprise	$10,000 setup + $3,500/mo	• Advanced multi-channel lead gen
+• Weekly optimization
+• ROI dashboards
+
+Typical funnel agencies build with email/SMS automation connected to CRM.
+
+(5) Customer Review Reply Automation (DFY)
+Tier	Price (one-time + monthly)	Deliverables
+Basic	$1,500 setup + $500/mo	• Setup review monitoring
+• 50 automated replies template
+• Weekly reporting
+Growth	$3,500 setup + $1,200/mo	• Multi-platform review automation
+• Custom response logic
+• Sentiment reporting
+Enterprise	$6,000 setup + $2,500/mo	• Advanced AI auto-reply
+• Alerts + escalation
+• Quarterly performance calls
+
+Based on typical reputation management pricing structures.
+
+(6) Support Chatbot Builder (DFY)
+Tier	Price (one-time + monthly)	Deliverables
+Basic	$2,000 setup + $300/mo	• Site chatbot with FAQ flows
+• Up to 50 trained responses
+• Monthly performance check
+Growth	$5,000 setup + $900/mo	• Multi-channel chat (web + FB/IG)
+• CRM + booking integration
+• Analytics dashboard
+Enterprise	$10,000 setup + $2,000/mo	• Advanced AI logic/workflows
+• 24/7 fallback + escalation
+• Dedicated support

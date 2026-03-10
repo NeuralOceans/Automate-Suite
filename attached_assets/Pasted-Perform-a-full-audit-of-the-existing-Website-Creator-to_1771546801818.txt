@@ -1,0 +1,92 @@
+Perform a full audit of the existing Website Creator tool built in this Replit project. I need to verify whether this tool is capable of producing modern, professional, enterprise-grade websites comparable to the design and functionality standards of sites like SentinelOne, Palo Alto Networks, Starbucks, Sproutbox, Emerald Staffing, and Turner Construction. After the audit, identify every gap and provide the exact code needed to bring this Website Creator up to that standard.
+Audit Checklist — Verify Whether the Current Website Creator Supports All of the Following:
+Hero Section Design
+
+Full-width, cinematic hero with layered visuals, video background support, and animated text reveals
+Bold typographic hierarchy with headline, subheadline, and dual CTA buttons
+Parallax scrolling effects and subtle particle or gradient animation overlays
+Hero content positioned with intentional negative space and visual weight
+
+Multi-Page Website Architecture
+
+Full multi-page structure with dedicated pages for: Home, About / Our Company, Services, Projects / Portfolio, News and Insights or Blog, and Contact Us
+Dynamic routing between pages with smooth page transitions
+Unique hero and layout template per page type
+
+Navigation
+
+Sticky header that changes style on scroll (transparent to solid with blur effect)
+Hamburger dropdown menu for mobile with full-screen overlay or slide-in panel
+Desktop navigation with mega-menu or dropdown support for multi-level links
+Active page state indicators and smooth hover animations on nav links
+
+Layout and Grid Systems
+
+CSS Grid and Flexbox-based layouts with asymmetric and editorial-style section options
+Alternating left-right content blocks, full-bleed sections, and contained card grids
+Masonry grid support for portfolio and gallery sections
+Whitespace-intentional layouts that avoid visual clutter
+
+Typography System
+
+Support for Google Fonts and custom font pairing (display font plus body font)
+Fluid responsive typography using clamp() or viewport-based scaling
+Typographic hierarchy across H1 through H6 with consistent weight and spacing rules
+
+Component and Widget Library — Verify All of the Following Exist:
+
+Animated scroll-reveal cards and feature blocks
+Testimonial sliders and carousels
+Stats and counter sections with animated number reveals
+Tabbed content sections and accordion FAQs
+Timeline components for company history or project phases
+Pricing tables with toggle between monthly and annual billing
+Team member grid with hover overlays
+Embedded video sections with lightbox support
+Before and after sliders for project showcases
+Logo strip or partner/integration scrolling marquee
+Newsletter signup and lead capture forms with validation
+Interactive map embed for location-based businesses
+Sticky sidebar for blog or long-form content pages
+Cookie consent banner and GDPR-ready footer
+
+Visual Design Capabilities
+
+Dark mode and light mode theme options
+Glassmorphism card effects (frosted glass with backdrop blur)
+Gradient overlays, color-tinted image sections, and duotone image support
+Micro-animations and hover transitions on all interactive elements
+SVG illustration and Lottie animation support
+Subtle background textures, dot grids, or noise overlays
+
+Image and Media Handling
+
+Automatic pull from Unsplash or Pexels API for professional stock imagery
+Lazy loading for all images and media
+Responsive images with proper srcset support
+Full-width background images with dark overlay controls for text contrast
+
+Footer Design
+
+Multi-column footer with logo, navigation links, service area callout, social icons, and legal links
+Newsletter CTA embedded in footer
+Clean divider line separating footer from body content
+
+Performance and Responsiveness
+
+Fully responsive across mobile, tablet, and desktop breakpoints
+Mobile-first CSS structure
+No horizontal scroll issues on any viewport size
+Optimized asset loading and minimal render-blocking resources
+
+
+Instructions for the AI:
+After running the audit against the above checklist, do the following:
+
+List every feature or component that is missing or underdeveloped in the current Website Creator.
+Rate the current tool's overall capability on a scale of 1 to 10 against modern enterprise website standards.
+For every identified gap, provide the complete, ready-to-implement code — HTML, CSS, and JavaScript — needed to add that feature to the Website Creator.
+Prioritize the improvements in order of visual impact, starting with Hero Section, Navigation, and Layout System before moving to individual components.
+After all improvements are applied, confirm that the Website Creator can produce a site that is visually competitive with SentinelOne.com, Sproutbox.co, and TurnerConstruction.com.
+
+Do not summarize or describe the code. Write and implement it directly.

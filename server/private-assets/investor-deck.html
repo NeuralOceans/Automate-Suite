@@ -1,0 +1,779 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Agentive - Platform Overview for Investors</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap');
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --primary: #6366F1;
+    --primary-dark: #4F46E5;
+    --secondary: #8B5CF6;
+    --accent: #10B981;
+    --accent-dark: #059669;
+    --dark: #0F172A;
+    --dark-2: #1E293B;
+    --gray: #64748B;
+    --gray-light: #94A3B8;
+    --light: #F8FAFC;
+    --white: #FFFFFF;
+    --border: #E2E8F0;
+  }
+
+  @page {
+    size: A4;
+    margin: 0;
+  }
+
+  body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    color: var(--dark);
+    line-height: 1.5;
+    background: var(--white);
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  .page {
+    width: 210mm;
+    min-height: 297mm;
+    margin: 0 auto;
+    padding: 0;
+    page-break-after: always;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .page:last-child { page-break-after: avoid; }
+
+  /* ===== PAGE 1: COVER / HERO ===== */
+  .page-1 {
+    background: linear-gradient(135deg, var(--dark) 0%, #1a1a3e 50%, var(--primary-dark) 100%);
+    color: var(--white);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+
+  .hero-top {
+    padding: 48px 56px 0;
+  }
+
+  .logo-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 64px;
+  }
+
+  .logo-icon {
+    width: 44px;
+    height: 44px;
+    background: linear-gradient(135deg, var(--primary), var(--secondary));
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .logo-icon svg { width: 26px; height: 26px; }
+
+  .logo-text {
+    font-size: 26px;
+    font-weight: 800;
+    letter-spacing: -0.5px;
+  }
+
+  .hero-title {
+    font-size: 44px;
+    font-weight: 900;
+    line-height: 1.1;
+    letter-spacing: -1.5px;
+    max-width: 560px;
+    margin-bottom: 20px;
+  }
+
+  .hero-title span {
+    background: linear-gradient(90deg, #818CF8, #C084FC, #34D399);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+  .hero-subtitle {
+    font-size: 17px;
+    line-height: 1.6;
+    color: rgba(255,255,255,0.75);
+    max-width: 500px;
+    margin-bottom: 40px;
+  }
+
+  .hero-stats {
+    display: flex;
+    gap: 40px;
+    margin-bottom: 20px;
+  }
+
+  .stat-item { text-align: left; }
+  .stat-value {
+    font-size: 38px;
+    font-weight: 800;
+    background: linear-gradient(90deg, var(--accent), #34D399);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+  .stat-label {
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    color: rgba(255,255,255,0.55);
+    font-weight: 600;
+  }
+
+  .hero-visual {
+    padding: 0 56px 48px;
+    display: flex;
+    align-items: flex-end;
+    gap: 20px;
+  }
+
+  .feature-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(255,255,255,0.08);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255,255,255,0.12);
+    border-radius: 100px;
+    padding: 10px 20px;
+    font-size: 13px;
+    font-weight: 500;
+    color: rgba(255,255,255,0.85);
+    white-space: nowrap;
+  }
+
+  .feature-pill .dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+
+  .hero-bottom-bar {
+    padding: 24px 56px;
+    border-top: 1px solid rgba(255,255,255,0.08);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 12px;
+    color: rgba(255,255,255,0.4);
+  }
+
+  /* ===== PAGE 2: FEATURES ===== */
+  .page-2 {
+    background: var(--white);
+    padding: 48px 52px;
+  }
+
+  .section-header {
+    margin-bottom: 32px;
+  }
+
+  .section-tag {
+    display: inline-block;
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    font-weight: 700;
+    color: var(--primary);
+    margin-bottom: 8px;
+  }
+
+  .section-title {
+    font-size: 28px;
+    font-weight: 800;
+    letter-spacing: -0.8px;
+    color: var(--dark);
+    margin-bottom: 6px;
+  }
+
+  .section-desc {
+    font-size: 14px;
+    color: var(--gray);
+    max-width: 500px;
+  }
+
+  .features-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin-bottom: 28px;
+  }
+
+  .feature-card {
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 22px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .feature-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 3px;
+  }
+
+  .feature-card.fc-1::before { background: linear-gradient(90deg, #6366F1, #818CF8); }
+  .feature-card.fc-2::before { background: linear-gradient(90deg, #8B5CF6, #A78BFA); }
+  .feature-card.fc-3::before { background: linear-gradient(90deg, #10B981, #34D399); }
+  .feature-card.fc-4::before { background: linear-gradient(90deg, #F59E0B, #FBBF24); }
+  .feature-card.fc-5::before { background: linear-gradient(90deg, #EF4444, #F87171); }
+  .feature-card.fc-6::before { background: linear-gradient(90deg, #06B6D4, #22D3EE); }
+
+  .fc-icon {
+    width: 40px;
+    height: 40px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 12px;
+  }
+
+  .fc-icon svg { width: 20px; height: 20px; }
+
+  .fc-1 .fc-icon { background: rgba(99,102,241,0.1); color: var(--primary); }
+  .fc-2 .fc-icon { background: rgba(139,92,246,0.1); color: var(--secondary); }
+  .fc-3 .fc-icon { background: rgba(16,185,129,0.1); color: var(--accent); }
+  .fc-4 .fc-icon { background: rgba(245,158,11,0.1); color: #F59E0B; }
+  .fc-5 .fc-icon { background: rgba(239,68,68,0.1); color: #EF4444; }
+  .fc-6 .fc-icon { background: rgba(6,182,212,0.1); color: #06B6D4; }
+
+  .fc-title {
+    font-size: 15px;
+    font-weight: 700;
+    margin-bottom: 5px;
+    color: var(--dark);
+  }
+
+  .fc-desc {
+    font-size: 12px;
+    line-height: 1.55;
+    color: var(--gray);
+  }
+
+  /* Advanced features row */
+  .advanced-section {
+    margin-top: 10px;
+  }
+
+  .advanced-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 14px;
+  }
+
+  .adv-card {
+    background: var(--light);
+    border-radius: 12px;
+    padding: 18px;
+    text-align: center;
+  }
+
+  .adv-icon {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    margin: 0 auto 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .adv-icon svg { width: 18px; height: 18px; }
+
+  .adv-card:nth-child(1) .adv-icon { background: rgba(99,102,241,0.12); color: var(--primary); }
+  .adv-card:nth-child(2) .adv-icon { background: rgba(16,185,129,0.12); color: var(--accent); }
+  .adv-card:nth-child(3) .adv-icon { background: rgba(139,92,246,0.12); color: var(--secondary); }
+  .adv-card:nth-child(4) .adv-icon { background: rgba(245,158,11,0.12); color: #F59E0B; }
+  .adv-card:nth-child(5) .adv-icon { background: rgba(239,68,68,0.12); color: #EF4444; }
+  .adv-card:nth-child(6) .adv-icon { background: rgba(6,182,212,0.12); color: #06B6D4; }
+
+  .adv-title {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--dark);
+    margin-bottom: 3px;
+  }
+
+  .adv-desc {
+    font-size: 10.5px;
+    color: var(--gray);
+    line-height: 1.4;
+  }
+
+  /* ===== PAGE 3: ARCHITECTURE + ROADMAP ===== */
+  .page-3 {
+    background: var(--white);
+    padding: 48px 52px;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .arch-section {
+    margin-bottom: 28px;
+  }
+
+  .arch-diagram {
+    background: var(--light);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 24px;
+    margin-top: 16px;
+  }
+
+  .arch-layers {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .arch-layer {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+
+  .arch-label {
+    width: 100px;
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 1.2px;
+    font-weight: 700;
+    color: var(--gray);
+    text-align: right;
+    flex-shrink: 0;
+  }
+
+  .arch-blocks {
+    display: flex;
+    gap: 8px;
+    flex: 1;
+    flex-wrap: wrap;
+  }
+
+  .arch-block {
+    padding: 8px 14px;
+    border-radius: 8px;
+    font-size: 11px;
+    font-weight: 600;
+    flex: 1;
+    text-align: center;
+    min-width: 70px;
+  }
+
+  .ab-fe { background: rgba(99,102,241,0.1); color: var(--primary); border: 1px solid rgba(99,102,241,0.2); }
+  .ab-be { background: rgba(16,185,129,0.1); color: var(--accent-dark); border: 1px solid rgba(16,185,129,0.2); }
+  .ab-db { background: rgba(139,92,246,0.1); color: var(--secondary); border: 1px solid rgba(139,92,246,0.2); }
+  .ab-ai { background: rgba(245,158,11,0.1); color: #D97706; border: 1px solid rgba(245,158,11,0.2); }
+
+  .roadmap-section { flex: 1; }
+
+  .roadmap-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+    margin-top: 16px;
+  }
+
+  .rm-card {
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 18px;
+    position: relative;
+  }
+
+  .rm-phase {
+    display: inline-block;
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    font-weight: 700;
+    padding: 3px 10px;
+    border-radius: 100px;
+    margin-bottom: 10px;
+  }
+
+  .rm-card:nth-child(1) .rm-phase { background: rgba(99,102,241,0.1); color: var(--primary); }
+  .rm-card:nth-child(2) .rm-phase { background: rgba(16,185,129,0.1); color: var(--accent-dark); }
+  .rm-card:nth-child(3) .rm-phase { background: rgba(245,158,11,0.1); color: #D97706; }
+  .rm-card:nth-child(4) .rm-phase { background: rgba(139,92,246,0.1); color: var(--secondary); }
+
+  .rm-title {
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--dark);
+    margin-bottom: 6px;
+  }
+
+  .rm-items {
+    list-style: none;
+    padding: 0;
+  }
+
+  .rm-items li {
+    font-size: 11px;
+    color: var(--gray);
+    line-height: 1.5;
+    padding-left: 16px;
+    position: relative;
+    margin-bottom: 2px;
+  }
+
+  .rm-items li::before {
+    content: '';
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: var(--border);
+    position: absolute;
+    left: 0;
+    top: 7px;
+  }
+
+  .page-footer {
+    margin-top: auto;
+    padding-top: 20px;
+    border-top: 1px solid var(--border);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 11px;
+    color: var(--gray-light);
+  }
+
+  .vision-box {
+    background: linear-gradient(135deg, var(--dark) 0%, #1a1a3e 100%);
+    border-radius: 14px;
+    padding: 24px 28px;
+    margin-top: 18px;
+    color: var(--white);
+  }
+
+  .vision-box .vb-title {
+    font-size: 14px;
+    font-weight: 700;
+    margin-bottom: 6px;
+  }
+
+  .vision-box .vb-text {
+    font-size: 12px;
+    line-height: 1.6;
+    color: rgba(255,255,255,0.7);
+  }
+
+  @media print {
+    body { background: white; }
+    .page {
+      margin: 0;
+      box-shadow: none;
+      page-break-inside: avoid;
+    }
+  }
+
+  @media screen {
+    body { background: #e5e7eb; padding: 40px 0; }
+    .page {
+      box-shadow: 0 4px 40px rgba(0,0,0,0.12);
+      margin-bottom: 40px;
+    }
+  }
+</style>
+</head>
+<body>
+
+<!-- ===== PAGE 1: HERO / COVER ===== -->
+<div class="page page-1">
+  <div class="hero-top">
+    <div class="logo-row">
+      <div class="logo-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
+      </div>
+      <span class="logo-text">Agentive</span>
+    </div>
+
+    <h1 class="hero-title">
+      The All-in-One <span>AI-Powered</span> Business Automation Platform
+    </h1>
+
+    <p class="hero-subtitle">
+      Agentive replaces 6+ disconnected tools with a single, intelligent platform. From website creation to lead management to customer engagement &mdash; all powered by AI, all in one place.
+    </p>
+
+    <div class="hero-stats">
+      <div class="stat-item">
+        <div class="stat-value">6</div>
+        <div class="stat-label">AI Products</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-value">3</div>
+        <div class="stat-label">Pricing Tiers</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-value">25+</div>
+        <div class="stat-label">Features Built</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-value">100%</div>
+        <div class="stat-label">Multi-Tenant</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="hero-visual">
+    <div class="feature-pill"><span class="dot" style="background:#6366F1"></span> AI Website Builder</div>
+    <div class="feature-pill"><span class="dot" style="background:#8B5CF6"></span> Smart Lead Scoring</div>
+    <div class="feature-pill"><span class="dot" style="background:#10B981"></span> Content Calendar</div>
+    <div class="feature-pill"><span class="dot" style="background:#F59E0B"></span> Review Automation</div>
+    <div class="feature-pill"><span class="dot" style="background:#06B6D4"></span> White-Label Ready</div>
+  </div>
+
+  <div class="hero-bottom-bar">
+    <span>Confidential &mdash; Investor Briefing</span>
+    <span>February 2026</span>
+  </div>
+</div>
+
+<!-- ===== PAGE 2: PRODUCT FEATURES ===== -->
+<div class="page page-2">
+  <div class="section-header">
+    <div class="section-tag">Core Products</div>
+    <div class="section-title">Six AI-Powered Products, One Platform</div>
+    <div class="section-desc">Each product solves a real pain point for SMBs, replacing expensive specialized tools with intelligent automation.</div>
+  </div>
+
+  <div class="features-grid">
+    <div class="feature-card fc-1">
+      <div class="fc-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18"/><path d="M9 21V9"/></svg>
+      </div>
+      <div class="fc-title">AI Website Builder</div>
+      <div class="fc-desc">Customers describe their business and AI generates a complete, responsive website in seconds. Includes live preview editor, style templates, version control, and one-click export. Embeddable AI chatbot included automatically.</div>
+    </div>
+
+    <div class="feature-card fc-2">
+      <div class="fc-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+      </div>
+      <div class="fc-title">Lead Generator &amp; AI Scoring</div>
+      <div class="fc-desc">Captures leads through chatbots and forms, then AI scores each lead 0&ndash;100 using 9+ behavioral and demographic factors. Hot leads trigger instant notifications so sales teams never miss an opportunity.</div>
+    </div>
+
+    <div class="feature-card fc-3">
+      <div class="fc-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+      </div>
+      <div class="fc-title">Support Chatbot Builder</div>
+      <div class="fc-desc">Build custom AI chatbots trained on business-specific FAQs and knowledge. Embeddable widget with zero dependencies. Automatically captures leads and tracks conversations for analytics and insights.</div>
+    </div>
+
+    <div class="feature-card fc-4">
+      <div class="fc-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+      </div>
+      <div class="fc-title">Content Creation &amp; Calendar</div>
+      <div class="fc-desc">AI generates blog posts, social captions, and email copy. Visual content calendar with monthly grid view, channel filtering, scheduling, and status management keeps teams organized and productive.</div>
+    </div>
+
+    <div class="feature-card fc-5">
+      <div class="fc-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+      </div>
+      <div class="fc-title">Review Automation</div>
+      <div class="fc-desc">Automatically requests reviews from customers across Google, Trustpilot, and Yelp. AI-powered reply suggestions help businesses maintain their reputation at scale with minimal manual effort.</div>
+    </div>
+
+    <div class="feature-card fc-6">
+      <div class="fc-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+      </div>
+      <div class="fc-title">Social Media &amp; Email Marketing</div>
+      <div class="fc-desc">AI-powered caption and image generation for social posts. Multi-step email sequences triggered by events like lead capture or bookings. Appointment scheduling with availability management built in.</div>
+    </div>
+  </div>
+
+  <div class="advanced-section">
+    <div class="section-tag">Platform Capabilities</div>
+    <div class="advanced-grid">
+      <div class="adv-card">
+        <div class="adv-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+        </div>
+        <div class="adv-title">Multi-Tenant Orgs</div>
+        <div class="adv-desc">Full team support with roles, invites, and data isolation per organization</div>
+      </div>
+      <div class="adv-card">
+        <div class="adv-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+        </div>
+        <div class="adv-title">Usage Metering</div>
+        <div class="adv-desc">9 tracked action types with plan-based limits, warnings at 80%, blocks at 100%</div>
+      </div>
+      <div class="adv-card">
+        <div class="adv-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+        </div>
+        <div class="adv-title">White-Label Branding</div>
+        <div class="adv-desc">Custom logos, color themes, fonts, and favicons for each organization</div>
+      </div>
+      <div class="adv-card">
+        <div class="adv-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+        </div>
+        <div class="adv-title">Custom Domains</div>
+        <div class="adv-desc">DNS verification, SSL provisioning, and domain mapping for client websites</div>
+      </div>
+      <div class="adv-card">
+        <div class="adv-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+        </div>
+        <div class="adv-title">Smart Notifications</div>
+        <div class="adv-desc">12 notification types with real-time alerts for leads, usage, bookings, and more</div>
+      </div>
+      <div class="adv-card">
+        <div class="adv-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+        </div>
+        <div class="adv-title">Analytics Dashboard</div>
+        <div class="adv-desc">Event tracking, conversion funnels, and daily trend charts with date filtering</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== PAGE 3: ARCHITECTURE + ROADMAP ===== -->
+<div class="page page-3">
+  <div class="arch-section">
+    <div class="section-header" style="margin-bottom:16px">
+      <div class="section-tag">Technical Foundation</div>
+      <div class="section-title">Production-Ready Architecture</div>
+      <div class="section-desc">Full-stack TypeScript with enterprise-grade security, multi-tenancy, and scalability built from day one.</div>
+    </div>
+
+    <div class="arch-diagram">
+      <div class="arch-layers">
+        <div class="arch-layer">
+          <div class="arch-label">Frontend</div>
+          <div class="arch-blocks">
+            <div class="arch-block ab-fe">React 18</div>
+            <div class="arch-block ab-fe">TypeScript</div>
+            <div class="arch-block ab-fe">Tailwind CSS</div>
+            <div class="arch-block ab-fe">TanStack Query</div>
+          </div>
+        </div>
+        <div class="arch-layer">
+          <div class="arch-label">Backend</div>
+          <div class="arch-blocks">
+            <div class="arch-block ab-be">Express.js</div>
+            <div class="arch-block ab-be">REST API</div>
+            <div class="arch-block ab-be">Session Auth</div>
+            <div class="arch-block ab-be">Zod Validation</div>
+          </div>
+        </div>
+        <div class="arch-layer">
+          <div class="arch-label">Data</div>
+          <div class="arch-blocks">
+            <div class="arch-block ab-db">PostgreSQL</div>
+            <div class="arch-block ab-db">Drizzle ORM</div>
+            <div class="arch-block ab-db">27+ Tables</div>
+            <div class="arch-block ab-db">Org Isolation</div>
+          </div>
+        </div>
+        <div class="arch-layer">
+          <div class="arch-label">AI / Services</div>
+          <div class="arch-blocks">
+            <div class="arch-block ab-ai">OpenAI GPT</div>
+            <div class="arch-block ab-ai">Image Gen</div>
+            <div class="arch-block ab-ai">Lead Scoring</div>
+            <div class="arch-block ab-ai">Content AI</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="roadmap-section">
+    <div class="section-header" style="margin-bottom:0">
+      <div class="section-tag">Roadmap</div>
+      <div class="section-title">Recommended Next Steps</div>
+      <div class="section-desc">Key initiatives to accelerate growth, expand market reach, and build competitive moats.</div>
+    </div>
+
+    <div class="roadmap-grid">
+      <div class="rm-card">
+        <div class="rm-phase">Phase 6 &mdash; Q2 2026</div>
+        <div class="rm-title">Payments &amp; Monetization</div>
+        <ul class="rm-items">
+          <li>Stripe subscription billing with 3 tiers</li>
+          <li>Self-serve plan upgrades &amp; downgrades</li>
+          <li>Usage-based overage billing</li>
+          <li>Invoice generation &amp; payment history</li>
+          <li>Free trial with conversion funnel tracking</li>
+        </ul>
+      </div>
+      <div class="rm-card">
+        <div class="rm-phase">Phase 7 &mdash; Q3 2026</div>
+        <div class="rm-title">Integrations &amp; API Platform</div>
+        <ul class="rm-items">
+          <li>Public REST API with OAuth2 &amp; API keys</li>
+          <li>Zapier / Make.com integration connectors</li>
+          <li>CRM sync (HubSpot, Salesforce, Pipedrive)</li>
+          <li>Google Analytics &amp; Meta Pixel integration</li>
+          <li>Webhook system for event-driven workflows</li>
+        </ul>
+      </div>
+      <div class="rm-card">
+        <div class="rm-phase">Phase 8 &mdash; Q4 2026</div>
+        <div class="rm-title">Agency &amp; Reseller Model</div>
+        <ul class="rm-items">
+          <li>Agency dashboard managing multiple clients</li>
+          <li>Reseller white-label with custom billing</li>
+          <li>Client onboarding templates &amp; wizards</li>
+          <li>Revenue sharing &amp; commission tracking</li>
+          <li>Marketplace for third-party add-ons</li>
+        </ul>
+      </div>
+      <div class="rm-card">
+        <div class="rm-phase">Phase 9 &mdash; 2027</div>
+        <div class="rm-title">Enterprise &amp; Scale</div>
+        <ul class="rm-items">
+          <li>SSO (SAML / SCIM) for enterprise accounts</li>
+          <li>Advanced RBAC with custom permission sets</li>
+          <li>Audit logging &amp; compliance (SOC 2 prep)</li>
+          <li>Multi-region deployment &amp; CDN</li>
+          <li>AI model fine-tuning per customer segment</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="vision-box">
+    <div class="vb-title">Our Vision</div>
+    <div class="vb-text">Agentive is building the operating system for small and medium businesses &mdash; where AI handles the repetitive work so teams can focus on what matters. Every feature we ship compounds: websites feed chatbots, chatbots capture leads, leads trigger email sequences, reviews build trust, and analytics close the loop. This integrated flywheel is our moat, and it gets stronger with every customer.</div>
+  </div>
+
+  <div class="page-footer">
+    <span>Agentive &mdash; Confidential</span>
+    <span>February 2026 &mdash; Investor Briefing &mdash; Page 3 of 3</span>
+  </div>
+</div>
+
+</body>
+</html>
